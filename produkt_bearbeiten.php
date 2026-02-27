@@ -19,7 +19,7 @@ if (!$pid) {
 }
  
 require_once('db.php');
-$stmt = "SELECT pid, kategorie, name, price, description, picture, erstellt_am FROM produkt WHERE pid = :pid'";
+$stmt = "SELECT pid, kategorie, name, price, description, picture, erstellt_am FROM produkt WHERE pid = :pid";
 $result = $pdo->prepare($stmt);
 $result->bindParam(':pid', $pid, PDO::PARAM_STR);
 $result->execute();
@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                 'pid' => $pid
             ]);
  
-            echo "Produkt aktualisiert";
+            $aktualisierung = true;
             $bild = $destination;
         } catch (PDOException $e) {
             $e->getMessage();
@@ -108,18 +108,19 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
  
         <h1>Produkt bearbeiten</h1>
         <?php if ($message): ?><p><?= $message ?></p><?php endif; ?>
+        <?php if ($aktualisierung): ?><p style="color: blue">Produkt aktualisiert</p><?php endif; ?>
  
         <form action="" method="post" enctype="multipart/form-data">
-            <label name="produkt">Produktname:</label>
-            <input type="text" name="produkt" id="produkt" value="<?php echo htmlspecialchars($produkt ?? '') ?>">
+            <label for="produkt">Produktname:</label>
+            <input type="text" name="name" id="produkt" value="<?php echo htmlspecialchars($produkt ?? '') ?>">
  
             <div class="form-row">
                 <div>
-                    <label name="preis">Preis:</label>
-                    <input type="number" name="preis" id="preis" value="<?php echo htmlspecialchars($preis ?? '') ?>">
+                    <label for="preis">Preis:</label>
+                    <input type="number" name="price" id="preis" value="<?php echo htmlspecialchars($preis ?? '') ?>">
                 </div>
                 <div>
-                    <label name="kategorie">Kategorie:</label>
+                    <label for="kategorie">Kategorie:</label>
                     <select name="kategorie">
                         <option name="kategorie" id="school" value="school" <?php if ($kategorie == 'school') echo 'selected'; ?>>Schulartikel</option>
                         <option name="kategorie" id="electronics" value="electronics" <?php if ($kategorie == 'electronics') echo 'selected'; ?>>Elektonik</option>
@@ -140,10 +141,10 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
             </div>
  
             <label for="bild">Neues Bild hochladen (optional):</label>
-            <input type="file" name="bild" id="bild">
+            <input type="file" name="picture" id="bild">
  
-            <label name="beschreibung">Beschreibung:</label>
-            <textarea name="beschreibung" id="beschreibung"><?php echo htmlspecialchars($beschreibung ?? '') ?></textarea>
+            <label for="beschreibung">Beschreibung:</label>
+            <textarea name="description" id="beschreibung"><?php echo htmlspecialchars($beschreibung ?? '') ?></textarea>
  
             <div class="button">
                 <input type="submit" name="zurueck" id="zurueck" value="Zurück zum Shop">

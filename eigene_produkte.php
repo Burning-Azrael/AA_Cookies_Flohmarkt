@@ -57,6 +57,24 @@ if (isset($_POST['bearbeiten'])) {
                         <td><?php echo htmlspecialchars($row['picture']); ?></td>
                         <td><?php echo htmlspecialchars($row['erstellt_am']); ?></td>
                         <td><button type="submit" name="bearbeiten" value="<?php echo $row['pid']; ?>">Bearbeiten</button></td>
+
+                        <td><select name="int" id="int" readonly>
+                        <?php
+                        $stmt2 = "SELECT kid FROM interessenten WHERE aid = '". $row["pid"] ."' GROUP BY kid";
+                        $counter = 0;
+                        foreach($pdo->query($stmt2) as $interessent){
+                            $stmt3 = "SELECT kid, vorname, nachname FROM konto WHERE kid = '". $interessent["kid"] ."'";
+                            foreach($pdo->query($stmt3) as $konto){
+                                echo "<option value='int'>". $konto['vorname'] . " " . $konto['nachname'] . " - User: ". $konto['kid'] ."</option>";
+                                $counter++;
+                            }
+                        }
+
+                        if($counter == 0){
+                            echo "<option value='int'>Noch keine Interessenten</option>";
+                        }
+                        ?> 
+                        </select></td>
                     </tr>
                 <?php endwhile;?>
             </table>

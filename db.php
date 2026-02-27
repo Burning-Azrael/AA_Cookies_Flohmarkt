@@ -10,7 +10,7 @@ $pass = '';        // Dein Datenbank-Passwort
 */
 $charset = 'utf8mb4';
 
-$dsn = "mysql:host={$config['host']};dbname={$config['db']};charset=$utf8mb4";
+$dsn = "mysql:host={$config['host']};dbname={$config['db']};charset=utf8mb4";
 $options = [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION, // Wirft Fehler bei Problemen
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,       // Gibt Arrays zurück
