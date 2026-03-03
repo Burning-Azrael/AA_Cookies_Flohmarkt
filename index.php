@@ -13,7 +13,7 @@ try {
 }
 
      //2. Schritt - Statement erstellen und ausführen
-    $stmt = "SELECT pid, kategorie, name, price, description, picture, erstellt_am FROM produkt ORDER BY erstellt_am DESC";
+    $stmt = "SELECT konto.email, produkt.pid, produkt.kategorie, produkt.name, produkt.price, produkt.description, produkt.picture, produkt.erstellt_am FROM produkt INNER JOIN konto on produkt.kid = konto.kid ORDER BY produkt.erstellt_am DESC";
     $result = $pdo->query($stmt);
 
     if ($result->rowCount()>0) {
@@ -39,13 +39,22 @@ try {
                     <td><?php echo "<img style='width: 20%; display: flex; justify-self: center'  src='" . htmlspecialchars($row['picture']) . "'>"; ?></td>
                     <td><?php echo htmlspecialchars($row['erstellt_am']); ?></td>
                     <td><button type="submit" name="bestellen" value="<?php echo $row['pid']; ?>">Bestellen</button></td>
+                    <td><button type="submit" name="email" value="<?php echo $row['email']; ?>">E-Mail</button></td>
                 </tr>
             <?php
         } ?>
         </table>
     <?php }
 
-    if (isset($_POST['bestellen'])) {
+    if (isset($_POST['email'])) {
+        $_SESSION['vk_email'] = $_POST['email'];
+
+        header('Location: email.php');
+
+        
+    }
+    
+    if(isset($_POST['bestellen'])){
         $stmt2 = "INSERT INTO interessenten (kid, aid) VALUES (". $_SESSION['user_id'] .",". $_POST["bestellen"] .")";
         $result2 = $pdo->prepare($stmt2);
         $result2->execute();
