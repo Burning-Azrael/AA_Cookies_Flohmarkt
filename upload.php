@@ -59,9 +59,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'&& isset($_FILES['bild']) ){
         }
 
     }
-    require_once("db.php");
-    $stmt = $pdo->prepare("INSERT INTO produkt (name, price, description, picture, kategorie, kid)  VALUE (:name, :price, :description, :picture, :kategorie, :kid) ");   
-    $stmt->execute([
+    //Aufruf der Funktion zur Prüfung, ob  verbotene Worte
+    //verwendet wurden.
+    require_once("funktionen.php");
+    if(enthaeltVerboteneWoerter($produkt) || enthaeltVerboteneWoerter($beschreibung)){
+        die(" Fehler: Dein Inserat enthält Begriffe, die auf unserem Flohmarkt nicht erlaubt sind.");
+
+    }else{
+        require_once("db.php");
+        $stmt = $pdo->prepare("INSERT INTO produkt (name, price, description, picture, kategorie, kid)  VALUE (:name, :price, :description, :picture, :kategorie, :kid) ");   
+        $stmt->execute([
         'name' => $produkt,
         'price'=> $preis,
         'description'=>$beschreibung,
@@ -70,7 +77,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'&& isset($_FILES['bild']) ){
         'kid'=>$_SESSION['user_id']
         ]);
 
-    header("Location: index.php");
+        header("Location: index.php");
+    }
+    
 
 }
 
